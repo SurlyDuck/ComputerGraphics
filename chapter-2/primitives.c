@@ -10,6 +10,7 @@ void draw_house(){
 
 int main(){
 	initialize_2();
+	set_line_style(-3);
 	move_abs_2(.5, .5);
 	set_charup(0.707, 0.707);
 	set_charspace(0.5f);
@@ -27,6 +28,7 @@ int main(){
 	move_abs_2(0, 0.5f);
 	text("roof");
 
+	set_line_style(-1);
 	move_abs_2(.5, .5);
 
 	line_abs_2(.6, .6);

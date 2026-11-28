@@ -89,6 +89,11 @@ void line_rel_2(float dx, float dy){
 	display_file_enter(LINE);
 }
 
+// 2.20
+void set_line_style(int8_t lstyle){
+	display_file_enter(lstyle);
+}
+
 // 2.16
 void text(const char *text){
 	float previous_df_pen_x = df_pen_x;
@@ -133,7 +138,7 @@ void do_char(int16_t chr, float x, float y){
 
 // 2.21
 void do_style(int16_t op){
-
+	DISPLAY_set_style(op);
 }
 
 //---------------------------------------------------------------
@@ -147,7 +152,7 @@ void interpret(size_t start, size_t count){
 			case LINE: do_line(df.instructions[i].operand_x, df.instructions[i].operand_y); break;
 			default:{
 				if(df.instructions[i].opcode > 31) do_char(df.instructions[i].opcode, df.instructions[i].operand_x, df.instructions[i].operand_y);
-				else if(df.instructions[i].opcode < 0) do_style(df.instructions[i].opcode);
+				else if(df.instructions[i].opcode < 0) do_style(-df.instructions[i].opcode);
 				else assert(0 && "Unknown instruction");
 			}break;
 		}
@@ -193,7 +198,7 @@ void initialize_2b(){
 // 2.24
 void initialize_2(){
 	initialize_2b();
-	do_style(-1);
+	set_line_style(-1);
 }
 
 // 2.14

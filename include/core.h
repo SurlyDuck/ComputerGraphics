@@ -36,6 +36,7 @@ void make_picture_current(void);
 void set_charup(float dx, float dy);
 void set_charspace(float space);
 void text(const char *txt);
+void set_line_style(int8_t lstyle);
 
 // Display device subroutines
 void   DISPLAY_init(void);
@@ -47,8 +48,7 @@ void   DISPLAY_generate_char(char chr, int16_t x, int16_t y);
 void   DISPLAY_dda(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
 void   DISPLAY_get_chr_size(float *chr_width, float *chr_height);
 void   DISPLAY_start(void);
+void   DISPLAY_set_style(uint8_t style);
 int    DISPLAY_is_enabled(void);
 size_t DISPLAY_get_width(void);
 size_t DISPLAY_get_height(void);
-
-
