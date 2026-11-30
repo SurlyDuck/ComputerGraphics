@@ -2,12 +2,13 @@
 // Chapter 1
 // Pages 12-23
 
+#include <stdio.h>
+#include <assert.h>
 #include <stdint.h>
 #include <unistd.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../include/utils.h"
 
 #define BUFFER_WIDTH  320
 #define BUFFER_HEIGHT 200
@@ -19,6 +20,27 @@
 #define X_AXIS_SIZE (BUFFER_WIDTH  - 50)
 
 uint32_t frame_buffer[BUFFER_WIDTH * BUFFER_HEIGHT] = {0};
+
+void write_ppm(uint32_t *buffer, const char *path, size_t buffer_width, size_t buffer_height){
+	FILE *file = fopen(path, "w+");
+	assert(file);
+	const char header[] = "P3\n320 200\n255\n";
+
+	fwrite(header, sizeof header[0], sizeof header-1, file);
+	for(size_t y = 0; y < buffer_height; ++y){
+		for(size_t x = 0; x < buffer_width; ++x){
+			uint32_t color = buffer[buffer_width * y + x];
+			uint8_t red    = color >> 24;
+			uint8_t green  = color >> 16 & 0xFF;
+			uint8_t blue   = color >> 8 & 0xFF;
+
+			fprintf(file, "%d%4d%4d\n", red, green, blue);
+
+		}
+	}
+
+	fclose(file);
+}
 
 // Algorithm 1.1
 void dda(int x1, int y1, int x2, int y2, uint8_t intensity){
