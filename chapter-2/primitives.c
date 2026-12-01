@@ -5,10 +5,50 @@
 
 // 2-2
 void draw_house(){
-
+	set_line_style(-1);
+	line_rel_2(0.0f, 0.1f);
+	set_line_style(-2);
+	line_rel_2(0.1f, 0.1f);
+	line_rel_2(0.1f, -0.1f);
+	set_line_style(-1);
+	line_rel_2(0.0f, -0.1f);
+	line_rel_2(-0.2f, 0.0f);
+	
+	// Labels
+	move_rel_2(0.0f, 0.15f);
+	set_charup(-0.7f, 0.7f);
+	text("roof");
+	move_rel_2(0.06f, -0.12f);
+	set_charup(0.0f, 1.0f);
+	text("floor");
+	set_charspace(0.8f);
+	move_rel_2(-0.025f, -0.04f);
+	text("house");
+	move_rel_2(0.17f, 0.12f);
+	set_charspace(0.0f);
+	set_charup(1.0f, 0.0f);
+	text("wall");
+	
+	move_rel_2(0.04f, -0.114f);
 }
 
 int main(){
+	initialize_2();
+	
+	move_abs_2(0.01f, 0.75f);
+	draw_house();
+	
+	make_picture_current();
+
+	while(DISPLAY_is_enabled()){
+		// new_frame(); // optional
+		DISPLAY_show();
+	}
+
+	return 0;
+}
+
+int main2(){
 	initialize_2();
 	set_line_style(-3);
 	move_abs_2(.5, .5);

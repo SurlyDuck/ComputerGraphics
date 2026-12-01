@@ -30,6 +30,7 @@ enum {
 // CORE user routines
 void initialize_2(void);
 void move_abs_2(float x, float y);
+void move_rel_2(float dx, float dy);
 void line_rel_2(float x, float y);
 void line_abs_2(float x, float y);
 void make_picture_current(void);
