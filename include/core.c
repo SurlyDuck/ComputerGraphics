@@ -45,12 +45,6 @@ void put_point(int16_t opcode, float x, float y){
 	df.instructions[df.count++] = new_instruction;
 }
 
-// 2.2
-void get_point(size_t nth, int16_t *op, float *x, float *y){
-	*op = df.instructions[nth].opcode;
-	*x  = df.instructions[nth].operand_x;
-	*y  = df.instructions[nth].operand_y;
-}
 
 // 2.3
 void display_file_enter(int16_t op){
@@ -193,6 +187,8 @@ void initialize_2b(){
 	DISPLAY_get_chr_size(&chr_width, &chr_height);
 	chr_width  /= (float)(width);
 	chr_height /= (float)(height);
+	
+	set_charup(0.0f, 1.0f);
 }
 
 // 2.24
@@ -220,3 +216,37 @@ void set_charspace(float space){
 }
 
 
+//---------------------------------------------------------------------
+// Procedures for user inquiry
+//---------------------------------------------------------------------
+// 2.2
+void get_point(size_t nth, int16_t *op, float *x, float *y){
+	*op = df.instructions[nth].opcode;
+	*x  = df.instructions[nth].operand_x;
+	*y  = df.instructions[nth].operand_y;
+}
+
+// 2-3
+void inquire_char_size(float *w, float *h){
+	DISPLAY_get_chr_size(w, h);
+}
+
+// 2-3
+void inquire_charup(float *dx, float *dy){
+	*dx = -chrsp_y;
+	*dy = chrsp_x;
+}
+
+int8_t inquire_line_style(){
+	int8_t l = -1;
+	
+	for(size_t i = 0; i < df.count; ++i){
+		if(df.instructions[i].opcode < 0) l = df.instructions[i].opcode;
+	}
+	
+	return l;
+}
+
+float  inquire_charspace(){
+	return chr_separation;
+}

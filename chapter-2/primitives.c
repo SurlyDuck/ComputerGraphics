@@ -2,6 +2,7 @@
 // 2-1 a,b,c --> ../include/core.c
 
 #include "../include/core.h"
+#include <stdio.h>
 
 // 2-2
 void draw_house(){
@@ -32,11 +33,27 @@ void draw_house(){
 	move_rel_2(0.04f, -0.114f);
 }
 
+#define TRACE(value, type) printf(#value " = " type"\n", value)
+
 int main(){
 	initialize_2();
 	
+	float char_width, char_height, charup_x, charup_y, char_space;
+	inquire_char_size(&char_width, &char_height); 
+	inquire_charup(&charup_x, &charup_y);
+	char_space = inquire_charspace();
+
+	TRACE(inquire_line_style(), "%d");
+	TRACE(char_width, "%.2f");
+	TRACE(char_height, "%.2f");
+	TRACE(charup_x, "%.2f");
+	TRACE(charup_y, "%.2f");
+	TRACE(char_space, "%.2f");
+
 	move_abs_2(0.01f, 0.75f);
 	draw_house();
+
+	inquire_charup(&charup_x, &charup_y);
 	
 	make_picture_current();
 
