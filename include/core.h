@@ -40,6 +40,8 @@ void   text(const char *txt);
 void   set_line_style(int8_t lstyle);
 void   inquire_char_size(float *w, float *h);
 void   inquire_charup(float *dx, float *dy);
+void   polyline_abs_2(float *x_array, float *y_array, size_t count);
+void   polyline_rel_2(float *dx_array, float *dy_array, size_t count);
 int8_t inquire_line_style();
 float  inquire_charspace();
 

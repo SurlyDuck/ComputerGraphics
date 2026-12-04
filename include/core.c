@@ -67,6 +67,7 @@ void line_abs_2(float x, float y){
 	display_file_enter(LINE);
 }
 
+
 // 2.6
 void move_rel_2(float dx, float dy){
 	df_pen_x += dx;
@@ -101,6 +102,26 @@ void text(const char *text){
 	}
 
 	move_abs_2(previous_df_pen_x, previous_df_pen_y);
+}
+
+// 2-4
+void polyline_abs_2(float *x_array, float *y_array, size_t count){
+	for(size_t i = 0; i < count; ++i){
+		df_pen_x = *x_array++;
+		df_pen_y = *y_array++;
+
+		display_file_enter(LINE);
+	}
+}
+
+// 2-4
+void polyline_rel_2(float *dx_array, float *dy_array, size_t count){
+	for(size_t i = 0; i < count; ++i){
+		df_pen_x += *dx_array++;
+		df_pen_y += *dy_array++;
+
+		display_file_enter(LINE);
+	}
 }
 
 //---------------------------------------------------------------
