@@ -33,6 +33,78 @@ void draw_house(){
 	move_rel_2(0.04f, -0.114f);
 }
 
+
+// 2-5
+#define Y_AXIS_SIZE  0.36f
+#define X_AXIS_SIZE  0.4f
+#define Y_RESOLUTION 1000.0f
+#define Y_PAD        0.02f
+#define X_PAD        0.007f
+#define ORIGIN 0.4f, 0.6f
+uint16_t sales[12] = {2000, 4000, 7000, 6000, 4000, 8000, 8000, 7000, 5000, 6000, 8000, 9000};
+void draw_line_graph(){
+	move_abs_2(ORIGIN);
+	// axis
+	line_rel_2(X_AXIS_SIZE+X_PAD, 0.0);
+	move_rel_2(-X_AXIS_SIZE-X_PAD, 0.0);
+	line_rel_2(0.0, Y_AXIS_SIZE + Y_PAD);
+	move_rel_2(0.0, -Y_AXIS_SIZE - Y_PAD);
+
+	// y axis labels
+	move_rel_2(-0.02f,0.0f);
+	set_charup(0.0f, 1.0f);
+	for(int i = 0; i < 9; ++i){
+		move_rel_2(0.0f, Y_AXIS_SIZE/9.0f);
+		move_rel_2(0.02f, 0.0f);
+		line_rel_2(0.01f, 0.0f);
+		move_rel_2(-0.03f, 0.0f);
+
+		move_rel_2(0.0f, Y_PAD);
+		text("%d", i+1);
+		move_rel_2(0.0f, -Y_PAD);
+	}
+	
+	move_abs_2(ORIGIN);
+	move_rel_2(-0.060, 0.28);
+	set_charup(1.0f, 0.0f);
+	text("sales");
+	set_charup(0.0f, 1.0f);
+
+	// x axis labels
+	const char months[12] = {'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'};
+	move_abs_2(ORIGIN);
+	for(int i = 0; i < 12; ++i){
+		move_rel_2(X_AXIS_SIZE/12.0f, 0.0f);
+		line_rel_2(0.0f, 0.02f);
+		move_rel_2(0.0f, -0.02f);
+		
+		move_rel_2(-X_PAD, 0.00f);
+		text("%c", months[i]);
+		move_rel_2(X_PAD, 0.00f);
+	}
+
+	move_abs_2(ORIGIN);
+	move_rel_2(X_AXIS_SIZE/2.0f-.02f, -0.04f);
+	text("month");
+
+	set_line_style(-3);
+	for(int i = 0; i < 12; ++i){
+		if(i == 0) continue;
+		move_abs_2(ORIGIN);
+		move_rel_2(X_AXIS_SIZE/12.0f, 0.00f);
+		
+		// Previous y point delta from the origin
+		float y1 = (float)((sales[i-1] / Y_RESOLUTION)  * (Y_AXIS_SIZE / 9.0f));
+
+		// Current x and y points delta from the origin
+		float x2 = (float)(i * (X_AXIS_SIZE/12.0f));
+		float y2 = (float)((sales[i] / Y_RESOLUTION)  * (Y_AXIS_SIZE / 9.0f));
+
+		move_rel_2(x2, y2);
+		line_rel_2(-X_AXIS_SIZE/12.0f, y1 - y2);
+	}
+}
+
 #define TRACE(value, type) printf(#value " = " type"\n", value)
 
 int main(){
@@ -52,18 +124,7 @@ int main(){
 
 	move_abs_2(0.01f, 0.75f);
 	draw_house();
-
-	inquire_charup(&charup_x, &charup_y);
-	
-	move_abs_2(0.0f, 0.0f);
-	//void polyline_rel_2(float *dx_array, float *dy_array, size_t count);
-	float lines_abs_x[] = {0.1, 0.2, 0.3};
-	float lines_abs_y[] = {0.1, 0.2, 0.3};
-	float lines_rel_x[] = {0.1, 0.2, 0.3};
-	float lines_rel_y[] = {0.0, 0.0, 0.0};
-
-	polyline_abs_2(lines_abs_x, lines_abs_y, 3);
-	polyline_rel_2(lines_rel_x, lines_rel_y, 3);
+	draw_line_graph();
 
 	make_picture_current();
 

@@ -90,12 +90,18 @@ void set_line_style(int8_t lstyle){
 }
 
 // 2.16
-void text(const char *text){
+void text(const char *text, ...){
 	float previous_df_pen_x = df_pen_x;
 	float previous_df_pen_y = df_pen_y;
+	
+	char message[1024] = {0};
+	va_list ap;
+	va_start(ap, text);
+	vsprintf(message, text, ap);
+	va_end(ap);
 
-	for(size_t i = 0; text[i]; ++i){
-		display_file_enter((int16_t)text[i]);
+	for(size_t i = 0; message[i]; ++i){
+		display_file_enter((int16_t)message[i]);
 
 		df_pen_x += chrsp_x;
 		df_pen_y += chrsp_y;

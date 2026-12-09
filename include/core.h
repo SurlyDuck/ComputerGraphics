@@ -16,7 +16,8 @@
 #include <math.h>
 #include <stdint.h>
 #include <assert.h>
-
+#include <stdarg.h>
+#include <stdio.h>
 
 // Display file opcodes
 enum {
@@ -36,7 +37,7 @@ void   line_abs_2(float x, float y);
 void   make_picture_current(void);
 void   set_charup(float dx, float dy);
 void   set_charspace(float space);
-void   text(const char *txt);
+void   text(const char *txt, ...);
 void   set_line_style(int8_t lstyle);
 void   inquire_char_size(float *w, float *h);
 void   inquire_charup(float *dx, float *dy);
