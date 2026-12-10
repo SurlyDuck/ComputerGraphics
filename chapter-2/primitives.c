@@ -33,17 +33,18 @@ void draw_house(){
 	move_rel_2(0.04f, -0.114f);
 }
 
-
-// 2-5
+// For exercises 2-5 and 2-6
 #define Y_AXIS_SIZE  0.36f
 #define X_AXIS_SIZE  0.4f
 #define Y_RESOLUTION 1000.0f
 #define Y_PAD        0.02f
 #define X_PAD        0.007f
-#define ORIGIN 0.4f, 0.6f
+#define LINE_GRAPH_ORIGIN 0.4f, 0.6f
 uint16_t sales[12] = {2000, 4000, 7000, 6000, 4000, 8000, 8000, 7000, 5000, 6000, 8000, 9000};
+
+// 2-5
 void draw_line_graph(){
-	move_abs_2(ORIGIN);
+	move_abs_2(LINE_GRAPH_ORIGIN);
 	// axis
 	line_rel_2(X_AXIS_SIZE+X_PAD, 0.0);
 	move_rel_2(-X_AXIS_SIZE-X_PAD, 0.0);
@@ -64,7 +65,7 @@ void draw_line_graph(){
 		move_rel_2(0.0f, -Y_PAD);
 	}
 	
-	move_abs_2(ORIGIN);
+	move_abs_2(LINE_GRAPH_ORIGIN);
 	move_rel_2(-0.060, 0.28);
 	set_charup(1.0f, 0.0f);
 	text("sales");
@@ -72,7 +73,7 @@ void draw_line_graph(){
 
 	// x axis labels
 	const char months[12] = {'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'};
-	move_abs_2(ORIGIN);
+	move_abs_2(LINE_GRAPH_ORIGIN);
 	for(int i = 0; i < 12; ++i){
 		move_rel_2(X_AXIS_SIZE/12.0f, 0.0f);
 		line_rel_2(0.0f, 0.02f);
@@ -83,14 +84,14 @@ void draw_line_graph(){
 		move_rel_2(X_PAD, 0.00f);
 	}
 
-	move_abs_2(ORIGIN);
+	move_abs_2(LINE_GRAPH_ORIGIN);
 	move_rel_2(X_AXIS_SIZE/2.0f-.02f, -0.04f);
 	text("month");
 
 	set_line_style(-3);
 	for(int i = 0; i < 12; ++i){
 		if(i == 0) continue;
-		move_abs_2(ORIGIN);
+		move_abs_2(LINE_GRAPH_ORIGIN);
 		move_rel_2(X_AXIS_SIZE/12.0f, 0.00f);
 		
 		// Previous y point delta from the origin
@@ -105,8 +106,67 @@ void draw_line_graph(){
 	}
 }
 
-#define TRACE(value, type) printf(#value " = " type"\n", value)
+// 2-6
+#define BAR_GRAPH_ORIGIN  0.4f, 0.15f
+void draw_bar_graph(){
+	set_line_style(-1);
+	move_abs_2(BAR_GRAPH_ORIGIN);
+	// axis
+	line_rel_2(X_AXIS_SIZE+X_PAD, 0.0);
+	move_rel_2(-X_AXIS_SIZE-X_PAD, 0.0);
+	line_rel_2(0.0, Y_AXIS_SIZE + Y_PAD);
+	move_rel_2(0.0, -Y_AXIS_SIZE - Y_PAD);
 
+	// y axis labels
+	move_rel_2(-0.02f,0.0f);
+	set_charup(0.0f, 1.0f);
+	for(int i = 0; i < 9; ++i){
+		move_rel_2(0.0f, Y_AXIS_SIZE/9.0f);
+		move_rel_2(0.02f, 0.0f);
+		line_rel_2(0.01f, 0.0f);
+		move_rel_2(-0.03f, 0.0f);
+
+		move_rel_2(0.0f, Y_PAD);
+		text("%d", i+1);
+		move_rel_2(0.0f, -Y_PAD);
+	}
+	
+	move_abs_2(BAR_GRAPH_ORIGIN);
+	move_rel_2(-0.060, 0.28);
+	set_charup(1.0f, 0.0f);
+	text("sales");
+	set_charup(0.0f, 1.0f);
+
+	// x axis labels
+	const char months[12] = {'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'};
+	move_abs_2(BAR_GRAPH_ORIGIN);
+	for(int i = 0; i < 12; ++i){
+		move_rel_2(X_AXIS_SIZE/12.0f, 0.0f);
+		line_rel_2(0.0f, 0.02f);
+		move_rel_2(0.0f, -0.02f);
+		
+		move_rel_2(-X_PAD, 0.00f);
+		text("%c", months[i]);
+		move_rel_2(X_PAD, 0.00f);
+	}
+
+	move_abs_2(BAR_GRAPH_ORIGIN);
+	move_rel_2(X_AXIS_SIZE/2.0f-.02f, -0.04f);
+	text("month");
+
+	set_line_style(-3);
+	for(int i = 0; i < 12; ++i){
+		move_abs_2(BAR_GRAPH_ORIGIN);
+		move_rel_2((X_AXIS_SIZE/12.0f) * (i+1), 0.00f);
+		
+		float y = (float)((sales[i] / Y_RESOLUTION)  * (Y_AXIS_SIZE / 9.0f));
+		line_rel_2(0.0f, y);
+		move_rel_2(0.0f, -y);
+
+	}
+}
+
+#define TRACE(value, type) printf(#value " = " type"\n", value)
 int main(){
 	initialize_2();
 	
@@ -125,6 +185,7 @@ int main(){
 	move_abs_2(0.01f, 0.75f);
 	draw_house();
 	draw_line_graph();
+	draw_bar_graph();
 
 	make_picture_current();
 
