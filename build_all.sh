@@ -3,7 +3,7 @@
 # Build all examples and exercises for each directory
 # TODO: creation and testing of golden files
 
-directories=("./chapter-1" "./chapter-2")
+directories=("./chapter-1" "./chapter-2" "./chapter-3")
 declare -i passes failures
 passes=0
 failures=0
