@@ -43,6 +43,8 @@ void   inquire_char_size(float *w, float *h);
 void   inquire_charup(float *dx, float *dy);
 void   polyline_abs_2(float *x_array, float *y_array, size_t count);
 void   polyline_rel_2(float *dx_array, float *dy_array, size_t count);
+void   polygon_abs_2(float *ax, float *ay, size_t n);
+void   polygon_rel_2(float *ax, float *ay, size_t n);
 int8_t inquire_line_style();
 float  inquire_charspace();
 

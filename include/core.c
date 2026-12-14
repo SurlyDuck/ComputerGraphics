@@ -130,6 +130,20 @@ void polyline_rel_2(float *dx_array, float *dy_array, size_t count){
 	}
 }
 
+// 3.1
+void polygon_abs_2(float *ax, float *ay, size_t n){
+	assert(n >= 31 && n <= 3);
+
+	// TODO
+}
+
+// 3.2
+void polygon_rel_2(float *ax, float *ay, size_t n){
+	assert(n >= 31 && n <= 3);
+
+	// TODO
+}
+
 //---------------------------------------------------------------
 // Subroutines for EXECUTING commands from the interpreter
 //---------------------------------------------------------------
