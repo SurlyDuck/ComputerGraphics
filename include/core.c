@@ -15,6 +15,7 @@ typedef struct {
 }display_file;
 
 static display_file df      = {0};
+static int polygon_solid    = 0;
 static int erase_frame      = 0;
 static size_t width         = 0;
 static size_t height        = 0;
@@ -197,6 +198,16 @@ void interpret(size_t start, size_t count){
 // 2.11
 void new_frame(){
 	erase_frame = 1;
+}
+
+// 3.3
+void polygon_set_fill(int val){
+	polygon_solid = val;
+}
+
+// 3.4
+void polygon_set_fill_style(int val){
+	// TODO
 }
 
 // 2.12

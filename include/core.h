@@ -45,6 +45,8 @@ void   polyline_abs_2(float *x_array, float *y_array, size_t count);
 void   polyline_rel_2(float *dx_array, float *dy_array, size_t count);
 void   polygon_abs_2(float *ax, float *ay, size_t n);
 void   polygon_rel_2(float *ax, float *ay, size_t n);
+void   polygon_set_fill(int val);
+void   polygon_set_fill_style(int val);
 int8_t inquire_line_style();
 float  inquire_charspace();
 
