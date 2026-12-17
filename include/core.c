@@ -177,6 +177,13 @@ void do_style(int16_t op){
 	DISPLAY_set_style(op);
 }
 
+// 3.7
+void do_polygon(int16_t op, float x, float y, size_t index){
+	if(polygon_solid) fill_polygon();
+	polygon_solid = 0;
+	do_move(x, y);
+}
+
 //---------------------------------------------------------------
 // Subroutines for INTERPRETING commands from the display file
 //---------------------------------------------------------------
@@ -267,6 +274,10 @@ void set_charspace(float space){
 	set_charup(-chrsp_y, chrsp_x);
 }
 
+// 3.8
+void fill_polygon(int16_t op, float x, float y, size_t index){
+
+}
 
 //---------------------------------------------------------------------
 // Procedures for user inquiry
