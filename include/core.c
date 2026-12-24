@@ -133,16 +133,40 @@ void polyline_rel_2(float *dx_array, float *dy_array, size_t count){
 
 // 3.1
 void polygon_abs_2(float *ax, float *ay, size_t n){
-	assert(n >= 31 && n <= 3);
+	assert(n >= 3 && n <= 31 && "Invalid number of edges for polygon");
+	
+	df_pen_x = ax[n-1];
+	df_pen_y = ay[n-1];
+	display_file_enter(n);
 
-	// TODO
+	for(size_t i = 0; i < n; ++i){
+		line_abs_2(ax[i], ay[i]);
+	}
 }
 
 // 3.2
 void polygon_rel_2(float *ax, float *ay, size_t n){
 	assert(n >= 31 && n <= 3);
+	
+	df_pen_x += ax[0];
+	df_pen_y += ay[0];
+	
+	float initial_df_pen_x = df_pen_x;
+	float initial_df_pen_y = df_pen_y;
 
-	// TODO
+	display_file_enter(n);
+
+	for(size_t i = 1; i < n; ++i){
+		df_pen_x += ax[n];
+		df_pen_y += ay[n];
+
+		display_file_enter(LINE);
+	}
+
+	df_pen_x = initial_df_pen_x;
+	df_pen_y = initial_df_pen_y;
+
+	display_file_enter(LINE);
 }
 
 //---------------------------------------------------------------
@@ -179,7 +203,9 @@ void do_style(int16_t op){
 
 // 3.7
 void do_polygon(int16_t op, float x, float y, size_t index){
-	if(polygon_solid) fill_polygon();
+	void fill_polygon(int16_t op, float x, float y, size_t index);
+
+	if(polygon_solid) fill_polygon(op, x, y, index);
 	polygon_solid = 0;
 	do_move(x, y);
 }
@@ -196,6 +222,7 @@ void interpret(size_t start, size_t count){
 			default:{
 				if(df.instructions[i].opcode > 31) do_char(df.instructions[i].opcode, df.instructions[i].operand_x, df.instructions[i].operand_y);
 				else if(df.instructions[i].opcode < 0) do_style(-df.instructions[i].opcode);
+				else if(df.instructions[i].opcode >= 3 && df.instructions[i].opcode <= 31) do_polygon(df.instructions[i].opcode, df.instructions[i].operand_x, df.instructions[i].operand_y, i);
 				else assert(0 && "Unknown instruction");
 			}break;
 		}

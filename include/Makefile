@@ -4,7 +4,7 @@ CFLAGS=-ggdb -std=c99 -Wall -Wextra -pedantic
 OUTPUT=../libs/
 OBJS=core.o display.o
 
-all: $(OUTPUT)core.a clean
+all: clean $(OUTPUT)core.a
 
 $(OUTPUT)core.a: $(OBJS)
 	ar rcs core.a $(OBJS)
@@ -12,5 +12,5 @@ $(OUTPUT)core.a: $(OBJS)
 	ranlib $(OUTPUT)core.a
 
 clean:
-	rm -f core.a
+	rm -f $(OUTPUT)core.a
 	
