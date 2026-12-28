@@ -3,8 +3,8 @@
 int main(){
 	initialize_2();
 	
-	float ax[] = {1.0, 0.0, 0.5};
-	float ay[] = {0.0, 0.0, 1.0};
+	float ax[] = {0.5, 1.0, 0.0};
+	float ay[] = {1.0, 0.0, 0.0};
 	
 	
 	polygon_abs_2(ax, ay, 3);

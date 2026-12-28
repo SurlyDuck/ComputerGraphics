@@ -27,6 +27,26 @@ static float chr_separation = 0.00f;
 static float chr_width      = 0.00f; 
 static float chr_height     = 0.00f;
 
+
+//---------------------------------------------------------------------
+// Subroutines for filling polygons
+//---------------------------------------------------------------------
+static int edges = 1;
+
+// 3.9
+void load_polygon(int16_t op, float x, float y, size_t index){
+
+}
+
+// 3.8
+void fill_polygon(int16_t op, float x, float y, size_t index){
+	load_polygon(op, x, y, index);
+
+	assert(edges > 2 && "Error while trying to fill a polygon with less than 3 edges");
+
+	
+}
+
 //---------------------------------------------------------------------
 // Subroutines for ENTERING/READING commands into/from the display file
 //---------------------------------------------------------------------
@@ -146,6 +166,7 @@ void polygon_abs_2(float *ax, float *ay, size_t n){
 
 // 3.2
 void polygon_rel_2(float *ax, float *ay, size_t n){
+	// TODO: this is wrong
 	assert(n >= 31 && n <= 3);
 	
 	df_pen_x += ax[0];
@@ -301,10 +322,6 @@ void set_charspace(float space){
 	set_charup(-chrsp_y, chrsp_x);
 }
 
-// 3.8
-void fill_polygon(int16_t op, float x, float y, size_t index){
-
-}
 
 //---------------------------------------------------------------------
 // Procedures for user inquiry
@@ -340,3 +357,5 @@ int8_t inquire_line_style(){
 float  inquire_charspace(){
 	return chr_separation;
 }
+
+
