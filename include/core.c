@@ -31,19 +31,83 @@ static float chr_height     = 0.00f;
 //---------------------------------------------------------------------
 // Subroutines for filling polygons
 //---------------------------------------------------------------------
-static int edges = 1;
+typedef struct {
+	int edges;
+	float y_max[32];
+	float x_max[32];
+	float y_min[32];
+	float dx[32];
+}polygon_info;
+
+static polygon_info current_polygon = {0};
+
+// 3.10
+void poly_insert(float x1, float y1, float x2, float y2){
+	int j = current_polygon.edges;
+	float y_max = (y1 > y2) ? y1 : y2;
+
+	while(j != 0){
+		if(current_polygon.y_max[j-1] < y_max) break;
+
+		current_polygon.y_max[j] = current_polygon.y_max[j-1];
+		current_polygon.x_max[j] = current_polygon.x_max[j-1];
+		current_polygon.y_min[j] = current_polygon.y_min[j-1];
+		current_polygon.dx[j] = current_polygon.dx[j-1];
+		j--;
+	}
+
+	current_polygon.y_max[j] = y_max;
+	current_polygon.dx[j] = (x2-x1) / (y2-y1);
+
+	if(y1 > y2){
+		current_polygon.x_max[j] = x1;
+		current_polygon.y_min[j] = y2;
+	}else{
+		current_polygon.x_max[j] = x2;
+		current_polygon.y_min[j] = y1;
+	}
+}
 
 // 3.9
 void load_polygon(int16_t op, float x, float y, size_t index){
+	void get_point(size_t nth, int16_t *op, float *x, float *y);
+	float x1 = x * DISPLAY_get_width();
+	float y1 = y * DISPLAY_get_height();
+	float x2, y2;
+	int16_t dummy;
+	index++;
+	for(size_t i = 0; i < op; ++i){
+		get_point(index+i, &dummy, &x2, &y2);
 
+		x2 = x2 * DISPLAY_get_width();
+		y2 = y2 * DISPLAY_get_height();
+		
+		float delta_y = (y2 > y1) ? y2-y1 : y1-y2;
+		if(delta_y >= 0.0001) {
+			poly_insert(x1, y1, x2, y2);
+			current_polygon.edges++;
+		}
+
+		x1 = x2;
+		y1 = y2;
+	}
+}
+
+// 3.11
+void include(int *end_edge, int y_scan){
+	// TODO
 }
 
 // 3.8
 void fill_polygon(int16_t op, float x, float y, size_t index){
+	memset(&current_polygon, 0, sizeof(polygon_info));
 	load_polygon(op, x, y, index);
+	if(current_polygon.edges < 2) return;
 
-	assert(edges > 2 && "Error while trying to fill a polygon with less than 3 edges");
+	int y_scan = (int)current_polygon.y_max[0];
+	int start_edge = 0, end_edge = 0;
 
+	include(&end_edge, y_scan);
 	
 }
 
@@ -227,7 +291,6 @@ void do_polygon(int16_t op, float x, float y, size_t index){
 	void fill_polygon(int16_t op, float x, float y, size_t index);
 
 	if(polygon_solid) fill_polygon(op, x, y, index);
-	polygon_solid = 0;
 	do_move(x, y);
 }
 

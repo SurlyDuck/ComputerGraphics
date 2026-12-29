@@ -6,7 +6,7 @@ int main(){
 	float ax[] = {0.5, 1.0, 0.0};
 	float ay[] = {1.0, 0.0, 0.0};
 	
-	
+	polygon_set_fill(1);
 	polygon_abs_2(ax, ay, 3);
 
 

@@ -18,6 +18,7 @@
 #include <assert.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
 // Display file opcodes
 enum {
