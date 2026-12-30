@@ -31,6 +31,8 @@ static float chr_height     = 0.00f;
 //---------------------------------------------------------------------
 // Subroutines for filling polygons
 //---------------------------------------------------------------------
+#define Y_SCAN_DECREMENT 1.00f
+
 typedef struct {
 	int edges;
 	float y_max[32];
@@ -76,7 +78,7 @@ void load_polygon(int16_t op, float x, float y, size_t index){
 	float x2, y2;
 	int16_t dummy;
 	index++;
-	for(size_t i = 0; i < op; ++i){
+	for(int16_t i = 0; i < op; ++i){
 		get_point(index+i, &dummy, &x2, &y2);
 
 		x2 = x2 * DISPLAY_get_width();
@@ -95,7 +97,43 @@ void load_polygon(int16_t op, float x, float y, size_t index){
 
 // 3.11
 void include(int *end_edge, int y_scan){
-	// TODO
+	while(current_polygon.y_max[*end_edge] >= y_scan){
+		if(*end_edge >= current_polygon.edges) break;
+		current_polygon.x_max[*end_edge] += current_polygon.dx[*end_edge] * (Y_SCAN_DECREMENT + y_scan - current_polygon.y_max[*end_edge]);
+		current_polygon.dx[*end_edge] = current_polygon.dx[*end_edge] * -Y_SCAN_DECREMENT;
+		(*end_edge)++;
+	}
+
+}
+
+// 3.13
+void xsort(int start_edge, int k){
+
+}
+
+// 3.12
+void update_x_value(int *end_edge, int *start_edge, int y_scan){
+	int begin_edge = *start_edge;
+	int stop_edge  = *end_edge - 1;
+
+	for(int k = begin_edge; k < stop_edge; ++k){
+		if(current_polygon.y_min[k] <= y_scan){
+			// edge is taken in consideration
+			// x_max now becomes the intersection point with the scanline
+			current_polygon.x_max[k] += current_polygon.dx[k];
+			xsort(*start_edge, k);
+		}else{
+			// edge is removed from consideration
+			*start_edge += 1;
+			if(*start_edge <= k){
+				for(int i = k; i >= *start_edge; --i){
+					current_polygon.y_min[i]= current_polygon.y_min[i-1];
+					current_polygon.x_max[i]= current_polygon.y_min[i-1];
+					current_polygon.dx[i]= current_polygon.dx[i-1];
+				}
+			}		
+		}
+	}
 }
 
 // 3.8
@@ -108,6 +146,8 @@ void fill_polygon(int16_t op, float x, float y, size_t index){
 	int start_edge = 0, end_edge = 0;
 
 	include(&end_edge, y_scan);
+
+	update_x_value(&end_edge, &start_edge, y_scan);
 	
 }
 
